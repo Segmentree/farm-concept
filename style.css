@@ -1,226 +1,222 @@
 :root {
-  --bg: #f3f7ec;
-  --panel: #ffffff;
-  --ink: #2f3a2a;
-  --muted: #6b7a63;
-  --grass: #8fd16b;
-  --grass-dark: #6fbf4d;
-  --soil: #9c6b43;
-  --soil-dark: #7d5334;
-  --water: #6db6e6;
-  --accent: #7cb342;
-  --accent-dark: #5a8f2e;
-  --gold: #e9b949;
-  --border: #d8e2cc;
-  --shadow: 0 2px 8px rgba(60, 80, 40, 0.12);
+  /* Cozy pixel-farm palette: teal water, soft grass, warm wood + cream panels. */
+  --sea: #83cdca;
+  --sea-2: #72c0bd;
+  --bg: var(--sea);
+  --panel: #fce7c1;       /* cream panel fill */
+  --panel-2: #f4d49b;     /* darker cream (gradient bottom) */
+  --cream-hi: #fff3d6;    /* inner highlight line */
+  --ink: #6e4a28;         /* brown text on cream */
+  --muted: #a3794a;
+  --grass: #9ed46f;
+  --grass-dark: #79bb52;
+  --soil: #d9b37b;        /* tilled soil (light tan) */
+  --soil-dark: #c2914f;   /* planted soil */
+  --sand: #e7cd95;        /* island edge */
+  --water: #6db6e6;       /* watering droplet blue */
+  --accent: #84c25c;
+  --accent-dark: #5f9c3c;
+  --gold: #f2c14e;
+  --wood-dark: #875427;   /* outer panel border */
+  --wood: #b9824a;        /* hotbar tray */
+  --border: #c79a5d;
+  --shadow: 0 3px 0 rgba(135, 84, 39, 0.25), 0 6px 12px rgba(60, 40, 20, 0.18);
   font-size: 16px;
+}
+
+/* Reusable wooden-panel look: dark border, inner cream highlight, pixel speckle. */
+.wood,
+.stat,
+.status,
+.panel,
+.shop-item,
+.sell-item,
+.slot,
+header h1 {
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 3px solid var(--wood-dark);
+  box-shadow: inset 0 0 0 2px var(--cream-hi), var(--shadow);
+  image-rendering: pixelated;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--sea);
+  /* subtle pixel-water shimmer */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.07) 0 6px, transparent 6px 14px),
+    repeating-linear-gradient(-45deg, rgba(40, 110, 120, 0.06) 0 6px, transparent 6px 14px);
   color: var(--ink);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  display: flex;
-  justify-content: center;
+  font-family: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
+  font-weight: 600;
 }
 
-.app {
-  width: 100%;
-  max-width: 880px;
-  padding: 1.25rem 1.25rem 3rem;
+/* Full-viewport stage; HUD panels float over the island. */
+.app { position: fixed; inset: 0; }
+.hud, .status, .panel, .controls { position: absolute; z-index: 10; }
+
+header h1, .hud-tl h1 {
+  display: inline-block;
+  margin: 0 0 0.15rem;
+  font-size: 1.25rem;
+  color: #7a4f24;
+  border-radius: 14px;
+  padding: 0.35rem 0.9rem;
+  text-shadow: 0 1px 0 #fff7e2;
 }
 
-header h1 {
-  margin: 0.25rem 0;
-  font-size: 1.9rem;
+kbd {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 0.35em;
+  font-family: inherit;
+  font-size: 0.85em;
 }
 
-.subtitle {
-  margin: 0 0 1rem;
-  color: var(--muted);
-  line-height: 1.5;
-  max-width: 60ch;
-}
-
-/* ── HUD ─────────────────────────────────────────────────────────── */
+/* ── HUD (floating corners) ──────────────────────────────────────── */
 .hud {
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
 }
+.hud-tl { top: 14px; left: 14px; flex-direction: column; align-items: flex-start; }
+.hud-tr { top: 14px; right: 14px; flex-direction: column; align-items: flex-end; }
 
 .stat {
-  background: var(--panel);
-  border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 0.45rem 0.95rem;
-  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
-  box-shadow: var(--shadow);
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-  border: none;
-  border-radius: 10px;
-}
+button { font: inherit; font-weight: 700; cursor: pointer; border: none; border-radius: 12px; }
 
 .primary {
-  background: var(--accent);
+  background: linear-gradient(180deg, #95cf63, var(--accent));
   color: #fff;
-  font-weight: 600;
-  padding: 0.5rem 1.1rem;
-  box-shadow: var(--shadow);
+  border: 3px solid var(--wood-dark);
+  padding: 0.45rem 1rem;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35), var(--shadow);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
 }
-.primary:hover { background: var(--accent-dark); }
+.primary:hover { filter: brightness(1.05); }
+.primary:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35); }
 
 .ghost {
-  background: transparent;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.9rem;
-}
-.ghost:hover { background: #fff; }
-
-/* ── Panels ──────────────────────────────────────────────────────── */
-.panels {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.panel {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.9rem 1rem 1.1rem;
-  box-shadow: var(--shadow);
-}
-
-.panel h2 {
-  margin: 0 0 0.6rem;
-  font-size: 1.05rem;
-}
-.panel h3 {
-  margin: 0.9rem 0 0.5rem;
-  font-size: 0.85rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-/* ── Toolbar ─────────────────────────────────────────────────────── */
-.toolbar { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-.tool {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.15rem;
-  background: #f6f8f1;
-  border: 2px solid transparent;
-  padding: 0.45rem 0.6rem;
-  min-width: 60px;
-  font-size: 0.78rem;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
   color: var(--ink);
+  border: 3px solid var(--wood-dark);
+  padding: 0.45rem 0.85rem;
+  box-shadow: inset 0 0 0 2px var(--cream-hi), var(--shadow);
 }
-.tool .tool-icon { font-size: 1.25rem; }
-.tool:hover { background: #eef3e6; }
-.tool.selected { border-color: var(--accent); background: #eaf5dd; }
+.ghost:hover { filter: brightness(1.04); }
+.ghost:active { transform: translateY(2px); }
 
-/* ── Seeds ───────────────────────────────────────────────────────── */
-.seed-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-
-.seed {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: #f6f8f1;
-  border: 2px solid transparent;
-  padding: 0.4rem 0.6rem;
-  font-size: 1.1rem;
-}
-.seed .seed-count { font-size: 0.8rem; color: var(--muted); }
-.seed:hover { background: #eef3e6; }
-.seed.selected { border-color: var(--accent); background: #eaf5dd; }
-
-/* ── Shop ────────────────────────────────────────────────────────── */
-.shop { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
-
-.shop-item {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-  background: #f6f8f1;
-  border: 1px solid var(--border);
-  padding: 0.5rem 0.7rem;
-  text-align: left;
-}
-.shop-item:hover { background: #eef3e6; }
-.shop-emoji { font-size: 1.3rem; }
-.shop-name { font-weight: 600; font-size: 0.9rem; }
-.shop-price { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
-.shop-item.disabled { opacity: 0.45; cursor: not-allowed; }
-
-/* ── Status ──────────────────────────────────────────────────────── */
-.status {
-  background: #eef5e4;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 0.6rem 0.9rem;
-  margin-bottom: 1rem;
-  min-height: 1.2em;
-  font-weight: 500;
-}
-
-/* ── Board ───────────────────────────────────────────────────────── */
-.board-wrap { display: flex; justify-content: center; }
+/* ── Board (the island, full-bleed) ──────────────────────────────── */
+.board-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
 
 .board {
-  --cols: 8;
+  --cols: 31;
+  --aspect: 1.48; /* cols / rows; set precisely from JS */
+  position: relative; /* positioning context for the farmer sprite */
   display: grid;
   grid-template-columns: repeat(var(--cols), 1fr);
-  gap: 4px;
-  background: var(--grass-dark);
-  padding: 6px;
-  border-radius: 14px;
-  box-shadow: var(--shadow);
-  width: 100%;
-  max-width: 620px;
+  gap: 0; /* land tiles butt together into a solid island */
+  background: transparent;
+  width: min(98vw, calc(96vh * var(--aspect)));
+  touch-action: manipulation;
 }
 
 .cell {
+  position: relative;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: clamp(1rem, 4.5vw, 1.8rem);
-  border-radius: 8px;
-  border: none;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  font-size: clamp(0.4rem, 1.35vw, 1rem);
   user-select: none;
+  cursor: pointer;
 }
-.cell:hover { transform: scale(1.05); filter: brightness(1.05); }
-.cell:active { transform: scale(0.96); }
+.cell:hover { filter: brightness(1.06); }
 
 .cell-grass { background: var(--grass); }
+.cell-grass.alt { background: #95cc66; } /* gentle checker on the grass */
 .cell-tilled { background: var(--soil); }
 .cell-planted { background: var(--soil-dark); }
+
+/* Sea: deep water is transparent (shows the shimmering background); tiles next
+   to land get a sandy shore so the island edge reads. */
+.cell-water { background: transparent; cursor: default; }
+.cell-water:hover { filter: none; }
+.cell-water.shore { background: var(--sand); }
 
 .cell.watered { box-shadow: inset 0 0 0 3px var(--water); }
 .cell.ready {
   background: var(--soil);
   box-shadow: inset 0 0 0 3px var(--gold);
-  animation: bob 1.4s ease-in-out infinite;
+}
+.cell.ready .crop, .cell.ready { animation: bob 1.4s ease-in-out infinite; }
+
+.cell.has-player { cursor: pointer; }
+
+/* With a tool equipped, hovering highlights the tile that would be worked. */
+.board.tool-mode .cell:not(.has-player):not(.cell-water):hover {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+/* "Can't do that here" — a red filter + shake when an action is invalid. */
+.cell.denied { animation: deny-shake 0.4s ease; z-index: 4; }
+.cell.denied::after {
+  content: "🚫";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(229, 83, 75, 0.4);
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 3px #e5534b;
+  animation: deny-fade 0.9s ease forwards;
+  pointer-events: none;
+}
+@keyframes deny-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+@keyframes deny-fade {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* RTS-style destination / work-target marker while walking. */
+.cell.goal::after {
+  content: "📍";
+  position: absolute;
+  top: -2px;
+  right: 0;
+  font-size: 0.7em;
+  line-height: 1;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.4));
+  animation: goalpulse 0.9s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes goalpulse {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(-2px); opacity: 0.7; }
 }
 
 @keyframes bob {
@@ -228,22 +224,305 @@ button {
   50% { transform: translateY(-2px); }
 }
 
+/* Farmer sprite: a single element floating over the tiles, moved via transform
+   by the rAF walk loop so motion is fluid sub-pixel rather than tile jumps. */
+.player-sprite {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  line-height: 1;
+  font-size: clamp(0.95rem, 3.6vw, 1.7rem);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+  pointer-events: none;
+  will-change: transform;
+}
+.player-sprite .facing {
+  position: absolute;
+  font-size: 0.5em;
+  color: #fff;
+  text-shadow: 0 0 2px rgba(0, 0, 0, 0.7);
+}
+.player-sprite[data-facing="up"]    .facing { top: -0.5em; left: 50%; transform: translateX(-50%); }
+.player-sprite[data-facing="down"]  .facing { bottom: -0.5em; left: 50%; transform: translateX(-50%); }
+.player-sprite[data-facing="left"]  .facing { left: -0.5em; top: 50%; transform: translateY(-50%); }
+.player-sprite[data-facing="right"] .facing { right: -0.5em; top: 50%; transform: translateY(-50%); }
+
+.player-sprite .avatar { display: inline-block; transform-origin: 50% 85%; }
+
+/* Gold ring when the farmer is selected (under mouse control). */
+.player-sprite.selected::before {
+  content: "";
+  position: absolute;
+  inset: -0.18em;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--gold), 0 0 10px rgba(233, 185, 73, 0.75);
+}
+
+/* While working, the farmer rocks back and forth and swings a tool. */
+.player-sprite.acting .avatar { animation: chop var(--act-dur, 800ms) ease-in-out infinite; }
+.player-sprite .tool-fx {
+  position: absolute;
+  top: -0.35em;
+  right: -0.3em;
+  font-size: 0.6em;
+  transform-origin: bottom left;
+  animation: swing var(--act-dur, 800ms) ease-in-out infinite;
+}
+@keyframes chop {
+  0%, 100% { transform: rotate(0) translateY(0); }
+  35% { transform: rotate(-10deg) translateY(-1px); }
+  60% { transform: rotate(9deg) translateY(1px); }
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(28deg); }
+}
+
+/* ── Tile transformation while an action runs ────────────────────── */
+.cell.working { overflow: visible; }
+.work-fx, .crop-under {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Till: ground browns over time, with a shudder and dust puffs. */
+.cell.work-till {
+  animation: tillbg var(--act-dur, 800ms) linear forwards, shudder calc(var(--act-dur, 800ms) / 4) ease-in-out infinite;
+}
+@keyframes tillbg {
+  0% { background: var(--grass); }
+  40% { background: #93a85e; }
+  70% { background: #b0894f; }
+  100% { background: var(--soil); }
+}
+@keyframes shudder {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 1px); }
+  75% { transform: translate(1px, -1px); }
+}
+.work-fx.till::after { content: "💨"; font-size: 0.8em; animation: puff calc(var(--act-dur, 800ms) / 2) ease-out infinite; }
+@keyframes puff {
+  0% { opacity: 0; transform: translateY(20%) scale(0.5); }
+  40% { opacity: 0.9; }
+  100% { opacity: 0; transform: translateY(-35%) scale(1.2); }
+}
+
+/* Plant: a sprout pushes up out of the soil. */
+.work-fx.plant::after { content: "🌱"; animation: sprout var(--act-dur, 650ms) ease-out forwards; }
+@keyframes sprout {
+  0% { transform: scale(0) translateY(40%); opacity: 0; }
+  55% { opacity: 1; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Water: droplets fall and the soil darkens. */
+.cell.work-water { animation: wet var(--act-dur, 650ms) ease-in forwards; }
+@keyframes wet { from { filter: brightness(1); } to { filter: brightness(0.82) saturate(1.1); } }
+.work-fx.water::after { content: "💧"; animation: drip calc(var(--act-dur, 650ms) / 2) ease-in infinite; }
+@keyframes drip {
+  0% { opacity: 0; transform: translateY(-60%) scale(0.8); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(30%) scale(1); }
+}
+
+/* Harvest: the ripe crop shakes loose and a sparkle pops. */
+.cell.work-harvest .crop-under { animation: shudder calc(var(--act-dur, 850ms) / 5) ease-in-out infinite; }
+.work-fx.harvest::after { content: "✨"; animation: spark var(--act-dur, 850ms) ease-out infinite; }
+@keyframes spark {
+  0% { opacity: 0; transform: scale(0.4); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1.4) rotate(20deg); }
+}
+
+/* ── Controls (inventory hotbar) ─────────────────────────────────── */
+.controls {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.hotbar-wrap { flex: 1; min-width: 200px; }
+.hotbar-wrap h3 {
+  margin: 0 0 0.45rem;
+  font-size: 0.8rem;
+  color: #7a4f24;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+/* Bottom-center inventory tray. */
+.controls { bottom: 14px; left: 50%; transform: translateX(-50%); }
+.hotbar-wrap { display: none; } /* label hidden in the floating layout */
+
+/* The hotbar is a wooden tray (planked) holding cream item slots. */
+.hotbar {
+  display: flex;
+  gap: 0.5rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.07) 0 2px, transparent 2px 12px),
+    linear-gradient(180deg, var(--wood), #9c6a39);
+  border: 4px solid var(--wood-dark);
+  border-radius: 18px;
+  padding: 0.55rem 0.7rem;
+  box-shadow: inset 0 0 0 2px #d8a866, var(--shadow);
+}
+
+.slot {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 3px solid var(--wood-dark);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 0 2px var(--cream-hi);
+}
+.slot:hover { filter: brightness(1.05); }
+.slot.selected {
+  border-color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--cream-hi), 0 0 0 3px var(--gold);
+}
+.slot-icon { font-size: 1.55rem; line-height: 1; }
+.slot-key {
+  position: absolute;
+  top: 1px;
+  left: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.slot-count {
+  position: absolute;
+  bottom: 0;
+  right: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7a4f24;
+}
+
+/* ── Status banner (top-center) ──────────────────────────────────── */
+.status {
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 44vw;
+  text-align: center;
+  border-radius: 999px;
+  padding: 0.5rem 1.2rem;
+  min-height: 1.2em;
+  font-weight: 700;
+  color: #9a5f57;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Floating side panels (shop + bag) ───────────────────────────── */
+.panel {
+  width: 220px;
+  bottom: 96px;
+  border-radius: 16px;
+  padding: 0.6rem 0.7rem 0.7rem;
+  max-height: 46vh;
+  overflow: auto;
+}
+.shop-panel { left: 14px; }
+.bag-panel { right: 14px; }
+.panel h2 { margin: 0 0 0.5rem; font-size: 0.95rem; color: #7a4f24; }
+
+.shop, .sell { display: grid; grid-template-columns: 1fr; gap: 0.4rem; }
+
+.shop-item, .sell-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(180deg, #fdebc6, #f4d6a0);
+  border: 3px solid var(--wood-dark);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 2px var(--cream-hi);
+  color: var(--ink);
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+}
+.shop-item:hover, .sell-item:hover { filter: brightness(1.05); }
+.shop-item:active, .sell-item:active { transform: translateY(2px); }
+.shop-emoji { font-size: 1.35rem; }
+.shop-name { font-weight: 700; font-size: 0.9rem; }
+.shop-price { font-size: 0.85rem; color: #7a4f24; white-space: nowrap; }
+.shop-item.disabled { opacity: 0.45; cursor: not-allowed; }
+.sell-empty { grid-column: 1 / -1; margin: 0.2rem 0; color: var(--muted); font-size: 0.9rem; }
+
+/* ── How-to-play modal ───────────────────────────────────────────── */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(40, 60, 55, 0.55);
+}
+.modal.hidden { display: none; }
+
+.modal-card {
+  position: relative;
+  width: min(92vw, 460px);
+  max-height: 88vh;
+  overflow: auto;
+  padding: 1.2rem 1.3rem 1.3rem;
+  border-radius: 18px;
+  border: 3px solid var(--wood-dark);
+  box-shadow: inset 0 0 0 2px var(--cream-hi), 0 8px 24px rgba(0, 0, 0, 0.35);
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1.6px) 0 0 / 7px 7px,
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+  color: var(--ink);
+}
+.modal-card h2 { margin: 0 0 0.5rem; color: #7a4f24; font-size: 1.25rem; }
+.modal-lead { margin: 0 0 0.9rem; color: #5b6b56; line-height: 1.5; }
+
+.help-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.help-steps li { display: grid; grid-template-columns: 1.7rem 1fr; gap: 0.55rem; align-items: start; line-height: 1.4; }
+.help-steps .step-icon { font-size: 1.3rem; line-height: 1.3; text-align: center; }
+
+.modal-tip {
+  margin: 1rem 0 1.1rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 10px;
+  background: #eef5e4;
+  border: 2px solid var(--border);
+  color: #5b6b56;
+  font-size: 0.92rem;
+  line-height: 1.4;
+}
+.modal-ok { display: block; width: 100%; padding: 0.6rem; font-size: 1rem; }
+
+.modal-x {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.6rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  padding: 0;
+  border-radius: 10px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 2px solid var(--wood-dark);
+  color: #7a4f24;
+  line-height: 1;
+}
+.modal-x:hover { filter: brightness(1.05); }
+
 /* ── Responsive ──────────────────────────────────────────────────── */
 @media (max-width: 620px) {
   .panels { grid-template-columns: 1fr; }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1c2418;
-    --panel: #26301f;
-    --ink: #e8efe0;
-    --muted: #9fb091;
-    --border: #38442e;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-  }
-  .tool, .seed, .shop-item { background: #2f3a26; color: var(--ink); }
-  .tool:hover, .seed:hover, .shop-item:hover { background: #36422b; }
-  .tool.selected, .seed.selected { background: #3c4d2c; }
-  .status { background: #2c3a22; }
 }
