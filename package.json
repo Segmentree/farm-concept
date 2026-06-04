@@ -1,0 +1,28 @@
+{
+  "name": "farm-concept",
+  "version": "1.0.0",
+  "description": "A relaxing browser farming game: till soil, plant seeds, water your crops, and harvest them for coins across the seasons.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node stamp.mjs",
+    "watch": "tsc --watch",
+    "serve": "node serve.mjs",
+    "preview": "tsc && node stamp.mjs && node serve.mjs dist",
+    "dev": "tsc && node serve.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Segmentree/farm-concept.git"
+  },
+  "keywords": ["game", "farming", "typescript", "browser"],
+  "author": "Segmentree",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Segmentree/farm-concept/issues"
+  },
+  "homepage": "https://github.com/Segmentree/farm-concept#readme",
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}
