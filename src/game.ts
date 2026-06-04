@@ -32,6 +32,7 @@ const ACTION_TOOL: Record<ActionKind, string> = { till: "⛏️", water: "🚿",
 const STEP_MS = 150;
 const ACTION_MS: Record<ActionKind, number> = { till: 850, plant: 650, water: 650, harvest: 850 };
 const DENIED_FLASH_MS = 900;
+const HELP_SEEN_KEY = "farm-concept:helpSeen";
 
 const FARMER_EMOJI = "🧑‍🌾";
 
@@ -65,6 +66,7 @@ const sellEl = $<HTMLDivElement>("#sell");
 const statusEl = $<HTMLDivElement>("#status");
 const dayEl = $<HTMLSpanElement>("#day");
 const coinsEl = $<HTMLSpanElement>("#coins");
+const helpEl = $<HTMLDivElement>("#help");
 
 function setStatus(msg: string): void {
   statusEl.textContent = msg;
@@ -107,6 +109,29 @@ function buildShop(): void {
     btn.addEventListener("click", () => commit(buySeed(state, id)));
     shopEl.appendChild(btn);
   }
+}
+
+function buildHelp(): void {
+  $<HTMLButtonElement>("#helpBtn").textContent = COPY.help.button;
+  $<HTMLHeadingElement>("#help-title").textContent = COPY.help.title;
+  $<HTMLParagraphElement>("#help-lead").textContent = COPY.help.lead;
+  $<HTMLParagraphElement>("#help-tip").textContent = COPY.help.tip;
+  $<HTMLButtonElement>("#helpGot").textContent = COPY.help.close;
+  const steps = $<HTMLOListElement>("#help-steps");
+  steps.replaceChildren();
+  for (const step of COPY.help.steps) {
+    const li = document.createElement("li");
+    li.innerHTML = `<span class="step-icon">${step.icon}</span><span>${step.text}</span>`;
+    steps.appendChild(li);
+  }
+}
+
+function openHelp(): void {
+  helpEl.classList.remove("hidden");
+}
+
+function closeHelp(): void {
+  helpEl.classList.add("hidden");
 }
 
 function tileCenter(row: number, col: number): { x: number; y: number } {
@@ -276,6 +301,10 @@ function selectSlot(slot: SlotRef): void {
 }
 
 function handleKey(e: KeyboardEvent): void {
+  if (!helpEl.classList.contains("hidden")) {
+    if (e.key === "Escape") closeHelp();
+    return;
+  }
   if (acting !== null) return;
   const k = e.key.toLowerCase();
   const dirs: Record<string, Facing> = {
@@ -459,14 +488,32 @@ function wireControls(): void {
       commit(COPY.freshFarm);
     }
   });
+
+  $<HTMLButtonElement>("#helpBtn").addEventListener("click", openHelp);
+  $<HTMLButtonElement>("#helpClose").addEventListener("click", closeHelp);
+  $<HTMLButtonElement>("#helpGot").addEventListener("click", closeHelp);
+  helpEl.addEventListener("click", (e) => {
+    if (e.target === helpEl) closeHelp(); // click the backdrop
+  });
 }
 
 function init(): void {
   buildBoard();
   buildShop();
+  buildHelp();
   wireControls();
   render();
   setStatus(COPY.welcome);
+
+  // Open the guide automatically the first time someone plays.
+  try {
+    if (!localStorage.getItem(HELP_SEEN_KEY)) {
+      openHelp();
+      localStorage.setItem(HELP_SEEN_KEY, "1");
+    }
+  } catch {
+    // storage unavailable; the ❔ button still opens it
+  }
 }
 
 init();

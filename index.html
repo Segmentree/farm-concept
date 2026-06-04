@@ -24,8 +24,21 @@
 
     <!-- Top-right: day controls -->
     <div class="hud hud-tr">
+      <button id="helpBtn" class="ghost">❔ How to play</button>
       <button id="nextDay" class="primary">🌙 Next Day</button>
       <button id="resetGame" class="ghost">↺ Reset</button>
+    </div>
+
+    <!-- How-to-play overlay -->
+    <div id="help" class="modal hidden">
+      <div class="modal-card">
+        <button id="helpClose" class="modal-x" aria-label="Close">✕</button>
+        <h2 id="help-title"></h2>
+        <p id="help-lead" class="modal-lead"></p>
+        <ol id="help-steps" class="help-steps"></ol>
+        <p id="help-tip" class="modal-tip"></p>
+        <button id="helpGot" class="primary modal-ok"></button>
+      </div>
     </div>
 
     <!-- Top-center banner -->

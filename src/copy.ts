@@ -60,4 +60,21 @@ export const COPY = {
   sellItemTitle: (crop: string, total: number) => `Sell all ${crop} for ${total} coins`,
 
   confirmReset: "Start a brand new farm? Your current progress will be lost.",
+
+  // How-to-play menu.
+  help: {
+    button: "❔ How to play",
+    title: "🌱 How to play",
+    lead: "Grow crops on your little island, sell them for coins, and expand your farm.",
+    steps: [
+      { icon: "🧑‍🌾", text: "Click your farmer to take control, then click any tile to walk there." },
+      { icon: "⛏️", text: "Equip the Hoe from your inventory, then click grass to till it into soil." },
+      { icon: "🌱", text: "Equip a seed and click tilled soil to plant it. Buy more seeds in the Shop." },
+      { icon: "🚿", text: "Equip the Watering Can and click a crop to water it." },
+      { icon: "🌙", text: "Press Next Day — watered crops grow overnight. Water again until they're ripe." },
+      { icon: "🧺", text: "Click a ripe crop to harvest it into your Bag, then sell it for coins." },
+    ],
+    tip: "Tip: with a tool equipped, hover a tile to preview the target — the farmer walks over and works it.",
+    close: "Got it!",
+  },
 };
