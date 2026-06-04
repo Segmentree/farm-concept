@@ -1,35 +1,53 @@
-// Core data types shared across the game.
-
 export type CropId = "wheat" | "carrot" | "tomato" | "pumpkin";
 
 export interface Crop {
   id: CropId;
   name: string;
-  emoji: string; // shown when fully grown / in the shop
-  seedCost: number; // coins to buy one seed
-  sellPrice: number; // coins earned per harvested crop
-  growDays: number; // watered days needed from planting to harvest
+  emoji: string;
+  seedCost: number;
+  sellPrice: number;
+  growDays: number;
 }
 
-export type Tool = "till" | "plant" | "water" | "harvest" | "clear";
+export type ToolId = "hoe" | "can";
+export type SlotRef =
+  | { kind: "tool"; tool: ToolId }
+  | { kind: "seed"; crop: CropId };
 
-export type TileState = "grass" | "tilled" | "planted";
+export type Facing = "up" | "down" | "left" | "right";
+
+export interface Cell {
+  row: number;
+  col: number;
+}
+
+export type ActionKind = "till" | "plant" | "water" | "harvest";
+
+export interface Player {
+  row: number;
+  col: number;
+  facing: Facing;
+}
+
+// "water" is sea: not part of the island, not walkable or farmable.
+export type TileState = "water" | "grass" | "tilled" | "planted";
 
 export interface Tile {
   state: TileState;
-  cropId: CropId | null; // set while state === "planted"
-  growth: number; // watered days elapsed since planting (0..crop.growDays)
-  watered: boolean; // reset each day; only watered crops grow overnight
+  cropId: CropId | null;
+  growth: number;
+  watered: boolean;
 }
 
 export interface GameState {
   version: number;
   day: number;
   coins: number;
-  grid: Tile[]; // length === rows * cols, row-major
+  grid: Tile[]; // row-major, length rows * cols
   rows: number;
   cols: number;
-  seeds: Record<CropId, number>; // seeds owned, by crop
-  selectedTool: Tool;
-  selectedSeed: CropId; // which seed the "plant" tool sows
+  player: Player;
+  seeds: Record<CropId, number>;
+  produce: Record<CropId, number>;
+  selected: SlotRef | null; // null = move mode
 }
